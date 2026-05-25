@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Analytics | NeoHostel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-green: #00ff9d;
+            --neon-purple: #9d00ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 40, 0.8);
+        }
+        
+        body {
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(157, 0, 255, 0.1) 0%, transparent 50%);
+            font-family: 'Exo 2', sans-serif;
+            color: #fff;
+        }
+        
+        .navbar { background: rgba(10, 10, 15, 0.95); border-bottom: 1px solid rgba(0, 243, 255, 0.2); font-family: 'Orbitron', sans-serif; }
+        .navbar-brand { color: var(--neon-blue) !important; font-weight: 900; font-size: 1.8rem; }
+        
+        .hero-section {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .analytics-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .analytics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.2);
+        }
+        
+        .metric-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            font-weight: 900;
+        }
+        
+        .metric-change {
+            font-family: 'Orbitron', sans-serif;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .positive { background: rgba(0, 255, 157, 0.2); color: var(--neon-green); }
+        .negative { background: rgba(255, 50, 50, 0.2); color: #ff3232; }
+        
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+        
+        .department-tag {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .prediction-card {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(157, 0, 255, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+        
+        .ai-badge {
+            background: linear-gradient(45deg, #ff00ff, var(--neon-blue));
+            color: #000;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cube me-2"></i>NEOHOSTEL
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href={{ url_for('index') }}>Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href={{ url_for('facilities') }}>Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href={{ url_for('analytics') }}>Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container hero-section">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="hero-title mb-3">QUANTUM ANALYTICS</h1>
+                <p class="lead">AI-powered insights and predictive analytics for optimal hostel management</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Key Metrics -->
+        <div class="row mb-5">
+            <div class="col-md-3">
+                <div class="analytics-card">
+                    <div class="metric-value">94%</div>
+                    <p class="mb-1">Occupancy Rate</p>
+                    <span class="metric-change positive">+2.4% this month</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="analytics-card">
+                    <div class="metric-value">3.42</div>
+                    <p class="mb-1">Average GPA</p>
+                    <span class="metric-change positive">+0.12 this semester</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="analytics-card">
+                    <div class="metric-value">87%</div>
+                    <p class="mb-1">Satisfaction Rate</p>
+                    <span class="metric-change positive">+5% from survey</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="analytics-card">
+                    <div class="metric-value">24/7</div>
+                    <p class="mb-1">System Uptime</p>
+                    <span class="metric-change positive">99.9% reliability</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Academic Performance -->
+        <div class="chart-container">
+            <h4 class="text-neon mb-4"><i class="fas fa-chart-line me-2"></i>Academic Performance Trends</h4>
+            <canvas id="gpaChart"></canvas>
+            <div class="mt-3">
+                <span class="department-tag">Computer Science: 3.65</span>
+                <span class="department-tag">Engineering: 3.48</span>
+                <span class="department-tag">Business: 3.32</span>
+                <span class="department-tag">Sciences: 3.56</span>
+            </div>
+        </div>
+
+        <!-- Section 2: Room Utilization -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="chart-container">
+                    <h4 class="text-neon mb-4"><i class="fas fa-door-open me-2"></i>Room Utilization Heatmap</h4>
+                    <canvas id="roomChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="chart-container h-100">
+                    <h4 class="text-neon mb-4"><i class="fas fa-bolt me-2"></i>Energy Consumption</h4>
+                    <canvas id="energyChart"></canvas>
+                    <div class="mt-3">
+                        <p class="mb-1"><i class="fas fa-solar-panel me-2"></i>Solar Generation: 85%</p>
+                        <p class="mb-0"><i class="fas fa-leaf me-2"></i>Carbon Saved: 12.4 tons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: AI Predictions -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="prediction-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="text-neon mb-0">AI Predictions</h5>
+                        <span class="ai-badge">Neural Network v4.2</span>
+                    </div>
+                    <div class="mb-3">
+                        <p class="mb-2"><i class="fas fa-robot me-2"></i>Next Month Occupancy: 96% predicted</p>
+                        <p class="mb-2"><i class="fas fa-lightbulb me-2"></i>Peak Energy Hours: 18:00 - 22:00</p>
+                        <p class="mb-0"><i class="fas fa-user-plus me-2"></i>New Admissions: 42 predicted</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="prediction-card">
+                    <h5 class="text-neon mb-3">Maintenance Alerts</h5>
+                    <div class="mb-2">
+                        <span class="badge bg-warning me-2">⚠️</span>
+                        Room 304: AC efficiency dropping
+                    </div>
+                    <div class="mb-2">
+                        <span class="badge bg-info me-2">ℹ️</span>
+                        Gym equipment: Routine check due
+                    </div>
+                    <div class="mb-0">
+                        <span class="badge bg-success me-2">✓</span>
+                        All biometric systems: Operational
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Department Distribution -->
+        <div class="chart-container mt-5">
+            <h4 class="text-neon mb-4"><i class="fas fa-university me-2"></i>Student Department Distribution</h4>
+            <div class="row">
+                <div class="col-md-9">
+                    <canvas id="deptChart"></canvas>
+                </div>
+                <div class="col-md-3">
+                    <div class="mt-4">
+                        <h6 class="text-neon">Top Departments</h6>
+                        <div class="mt-3">
+                            <p class="mb-2">1. Computer Science: 28%</p>
+                            <p class="mb-2">2. Electrical Eng: 22%</p>
+                            <p class="mb-2">3. Business: 18%</p>
+                            <p class="mb-2">4. Mechanical Eng: 15%</p>
+                            <p class="mb-0">5. Biotechnology: 12%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // GPA Trend Chart
+        const gpaCtx = document.getElementById('gpaChart').getContext('2d');
+        new Chart(gpaCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Average GPA',
+                    data: [3.25, 3.32, 3.35, 3.38, 3.40, 3.42],
+                    borderColor: '#00f3ff',
+                    backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 3.0,
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: { grid: { color: 'rgba(255,255,255,0.1)' } }
+                }
+            }
+        });
+
+        // Room Utilization Chart
+        const roomCtx = document.getElementById('roomChart').getContext('2d');
+        new Chart(roomCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Block A', 'Block B', 'Block C', 'Block D', 'Block E'],
+                datasets: [{
+                    label: 'Occupancy %',
+                    data: [92, 88, 95, 83, 96],
+                    backgroundColor: [
+                        'rgba(0, 255, 157, 0.8)',
+                        'rgba(0, 243, 255, 0.8)',
+                        'rgba(157, 0, 255, 0.8)',
+                        'rgba(255, 0, 255, 0.8)',
+                        'rgba(255, 200, 0, 0.8)'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: { grid: { color: 'rgba(255,255,255,0.1)' } }
+                }
+            }
+        });
+
+        // Energy Chart
+        const energyCtx = document.getElementById('energyChart').getContext('2d');
+        new Chart(energyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Solar', 'Grid', 'Backup'],
+                datasets: [{
+                    data: [65, 25, 10],
+                    backgroundColor: [
+                        'rgba(0, 255, 157, 0.8)',
+                        'rgba(0, 243, 255, 0.8)',
+                        'rgba(157, 0, 255, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // Department Chart
+        const deptCtx = document.getElementById('deptChart').getContext('2d');
+        new Chart(deptCtx, {
+            type: 'pie',
+            data: {
+                labels: ['CS', 'Engineering', 'Business', 'Sciences', 'Arts'],
+                datasets: [{
+                    data: [28, 37, 18, 12, 5],
+                    backgroundColor: [
+                        '#00f3ff',
+                        '#00ff9d',
+                        '#9d00ff',
+                        '#ff00ff',
+                        '#ff9900'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'right' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

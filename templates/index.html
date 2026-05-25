@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoHostel | Smart Student Housing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #9d00ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 40, 0.8);
+            --glow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 20%);
+            font-family: 'Exo 2', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .navbar-brand {
+            color: var(--neon-blue) !important;
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            margin: 0 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-blue) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 243, 255, 0.3); }
+            to { text-shadow: 0 0 30px rgba(157, 0, 255, 0.4); }
+        }
+        
+        .floating-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: var(--glow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.4);
+            border-color: var(--neon-blue);
+        }
+        
+        .floating-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+        
+        .floating-card:hover::before {
+            left: 100%;
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            color: #fff;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            color: #fff;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-neon {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            border: none;
+            color: #000;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .btn-neon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+            color: #000;
+        }
+        
+        .btn-neon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .btn-neon:hover::after {
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+        
+        .room-tag {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            border: none;
+            color: #000;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+        }
+        
+        .table {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .table th {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            padding: 20px;
+        }
+        
+        .table td {
+            border-color: rgba(0, 243, 255, 0.1);
+            padding: 20px;
+            vertical-align: middle;
+        }
+        
+        .table-hover tbody tr:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: scale(1.01);
+            transition: all 0.3s;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            border-radius: 3px;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .stats-card {
+            background: rgba(0, 243, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .stats-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--neon-blue);
+            font-weight: 900;
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); }
+            100% { transform: translateY(-100vh) translateX(100px); }
+        }
+        
+        .footer {
+            background: rgba(10, 10, 15, 0.95);
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            margin-top: 100px;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-cube me-2"></i>NEOHOSTEL
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href={{ url_for('index') }}><i class="fas fa-home me-2"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href={{ url_for('facilities') }}><i class="fas fa-star me-2"></i>Facilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href={{ url_for('analytics') }}><i class="fas fa-chart-line me-2"></i>Analytics</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <div class="container hero-section">
+        <div class="row">
+            <div class="col-lg-6">
+                <h1 class="hero-title mb-4">QUANTUM<br>HOSTEL<br>NETWORK</h1>
+                <p class="lead mb-4">Next-generation student housing with AI-powered management, biometric security, and immersive living experiences.</p>
+                <a href="#registry" class="btn btn-neon">
+                    <i class="fas fa-rocket me-2"></i>Launch Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5" id="registry">
+        <h2 class="section-title text-center mb-5">Hostel Registry System</h2>
+        
+        <!-- Registration Card -->
+        <div class="floating-card p-4 mb-5">
+            <h5 class="mb-4 text-neon"><i class="fas fa-user-plus me-2"></i>New Student Registration</h5>
+            <form id="studentForm" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" id="name" class="form-control" placeholder="Full Name" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" id="dept" class="form-control" placeholder="Department" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" id="gpa" class="form-control" placeholder="GPA" step="0.01" max="4" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" id="room" class="form-control" placeholder="Room Number" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-neon w-100">
+                        <i class="fas fa-save me-2"></i>Save Record
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="row mb-5">
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="totalStudents">0</div>
+                    <p class="mb-0">Total Students</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="avgGPA">0.00</div>
+                    <p class="mb-0">Average GPA</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="roomsOccupied">0</div>
+                    <p class="mb-0">Rooms Occupied</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <div class="stats-number">24/7</div>
+                    <p class="mb-0">Support Active</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="floating-card p-4 text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h5 class="text-neon mb-3">AI Monitoring</h5>
+                    <p class="mb-0">Smart systems monitor energy usage, security, and maintenance needs in real-time.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="floating-card p-4 text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h5 class="text-neon mb-3">Biometric Access</h5>
+                    <p class="mb-0">Advanced biometric systems for secure and contactless access to all facilities.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="floating-card p-4 text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h5 class="text-neon mb-3">Quantum Network</h5>
+                    <p class="mb-0">High-speed quantum internet connectivity throughout the campus.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student List -->
+        <div class="floating-card p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th>Academic GPA</th>
+                            <th>Assigned Room</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-4">NEOHOSTEL</h5>
+                    <p>Redefining student living with technology and innovation. Experience the future of campus housing.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Dashboard</a></li>
+                        <li><a href="facilities.html" class="text-light text-decoration-none">Facilities</a></li>
+                        <li><a href="analytics.html" class="text-light text-decoration-none">Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-4">Contact</h5>
+                    <p><i class="fas fa-envelope me-2"></i> contact@neohostel.tech</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color: rgba(0, 243, 255, 0.2);">
+            <div class="text-center pt-3">
+                <p class="mb-0">&copy; 2024 NeoHostel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = "http://127.0.0.1:5000/students";
+
+        // Create floating particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particles.appendChild(particle);
+            }
+        }
+
+        // Load data and calculate stats
+        async function loadData() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                const list = document.getElementById("studentList");
+                
+                list.innerHTML = data.map(student => `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.department}</td>
+                        <td>${student.gpa}</td>
+                        <td><span class="badge room-tag">${student.room_no}</span></td>
+                    </tr>
+                `).join('');
+                
+                // Update stats
+                updateStats(data);
+            } catch (error) {
+                console.error("Database connection failed:", error);
+            }
+        }
+
+        function updateStats(data) {
+            document.getElementById('totalStudents').textContent = data.length;
+            
+            if (data.length > 0) {
+                const avgGPA = (data.reduce((sum, student) => sum + parseFloat(student.gpa), 0) / data.length).toFixed(2);
+                document.getElementById('avgGPA').textContent = avgGPA;
+                
+                const uniqueRooms = new Set(data.map(student => student.room_no));
+                document.getElementById('roomsOccupied').textContent = uniqueRooms.size;
+            }
+        }
+
+        // Submit new student
+        document.getElementById("studentForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            const studentData = {
+                name: document.getElementById("name").value,
+                department: document.getElementById("dept").value,
+                gpa: document.getElementById("gpa").value,
+                room_no: document.getElementById("room").value
+            };
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(studentData)
+            });
+
+            if (response.ok) {
+                e.target.reset();
+                loadData();
+            }
+        });
+
+        // Initialize
+        createParticles();
+        loadData();
+    </script>
+</body>
+</html>
